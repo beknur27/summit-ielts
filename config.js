@@ -1,0 +1,1 @@
+window.summitConfig=null
