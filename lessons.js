@@ -29,6 +29,81 @@ el.id='guide'
 el.setAttribute('aria-label','Уроки IELTS Academic')
 document.body.append(el)
 const profileOpen=()=>student&&!student.guest&&current?.id===student.id&&!!m.querySelector('button[onclick="practice(4)"]')
+const extra=[["@We booked room thirteen at first, but the new room is thirty. It's on the second floor.", "Which room should you go to?", "13", "30", "2", 1, "The new room is thirty — новый номер 30. Second floor обозначает этаж."], ["@Single tickets cost eighteen pounds. I said eighteen, but for students it's just eight pounds if they show their card.", "How much does a student with a card pay?", "£8", "£18", "£80", 0, "После but звучит льготная цена — eight pounds."], ["@We planned to meet on Tuesday the fifth. The guide is busy then, so we've moved the tour to Thursday the seventh. Please pay by Wednesday.", "When is the tour?", "Tuesday", "Wednesday", "Thursday", 2, "Пятого встречались по старому плану, среда — срок оплаты. Экскурсия будет в четверг."], ["@The doors open at six forty-five and the film begins at seven fifteen. Actually, the director has asked us to start the film at seven thirty instead.", "When does the film start?", "18:45", "19:30", "19:15", 1, "Instead меняет время начала фильма. Открытие дверей в 18:45 остаётся в силе."], ["@Visitors can leave bags at reception. Put your coats in the lockers near the stairs.", "Leave coats in the ___ . ONE WORD ONLY", "lockers", "the lockers", "reception", 0, "Для верхней одежды нужны lockers. Артикль the уже дан."], ["@You'll see a sign by the bridge. The path runs through a pine forest and ends at the lake.", "The route ends at the ___ . ONE WORD ONLY", "bridge", "pine forest", "lake", 2, "Runs through указывает на промежуточный участок. Конечная точка — lake."], ["@The fee covers lunch and two guided walks. Please pay separately for the evening concert.", "The price includes two ___ . NO MORE THAN TWO WORDS", "two guided walks", "guided walks", "guided walk", 1, "Two уже есть в задании и требует множественного числа walks."], ["@For the science session, you need a clean glass jar. We'll provide the lid and labels.", "Bring a clean ___ . NO MORE THAN TWO WORDS", "glass jar", "clean glass jar", "lid", 0, "Clean напечатано в предложении. Слова glass jar точно обозначают предмет и укладываются в лимит."], ["@My classmates complained about the long lectures. I didn't mind the length at all. It was the lack of practical examples that bothered me.", "What disappointed the speaker?", "The timetable", "Long lectures", "Too few examples", 2, "После I didn’t mind говорящий отвергает жалобу группы. Lack of examples — нехватка примеров."], ["@I was worried the hostel might be noisy. In fact, it was quiet, and the best thing was being able to walk to every museum.", "What did the speaker like most?", "The location", "The quiet rooms", "The price", 0, "The best thing указывает на главное преимущество — до музеев можно дойти пешком."], ["@The new app is certainly faster. Still, if I had to choose, I'd go back to the old one. Finding the right menu used to be much easier.", "Why does the speaker prefer the old app?", "It costs less", "It is easier to navigate", "It loads faster", 1, "Старая версия упрощала поиск меню. Скорость — преимущество новой версии."], ["@Everyone tells me to buy a new bike. I'm not convinced. I'd rather spend the money on repairing this one.", "What does the speaker prefer?", "Selling the bike", "Buying a new bike", "Fixing the current bike", 2, "I’d rather вводит предпочтение говорящего. Repairing и fixing — синонимы."], ["The pool is closed every Sunday, including public holidays.", "The pool opens on Sunday mornings.", "True", "False", "Not Given", 1, "Every Sunday исключает и утро воскресенья."], ["The project started in May and was funded by a local bank.", "A bank provided financial support for the project.", "True", "False", "Not Given", 0, "Was funded by передаёт тот же смысл, что provided financial support."], ["Over 300 people visited the exhibition on Saturday.", "Most visitors were students.", "True", "False", "Not Given", 2, "Количество известно, но состав посетителей не указан."], ["Only full-time staff are eligible for the travel allowance.", "Part-time employees can receive the allowance.", "True", "False", "Not Given", 1, "Only ограничивает право на выплату сотрудниками с полной занятостью."], ["Workers expected the new machines to cut costs. Instead, frequent repairs made production more expensive.", "Choose the best heading.", "A history of factory work", "Training new engineers", "Unexpected costs of automation", 2, "Instead противопоставляет ожидаемую экономию реальным расходам."], ["Bees move pollen between flowers. Without these visits, many fruit trees would produce far fewer apples and pears.", "Choose the best heading.", "How bees support fruit production", "Different flavours of honey", "Fruit prices in winter", 0, "Главная связь — опыление и урожай. Яблоки и груши лишь иллюстрируют её."], ["First, waste glass is sorted by colour. It is then crushed, melted and shaped into new bottles.", "Choose the best heading.", "Why glass breaks", "Stages of glass recycling", "The price of bottles", 1, "First и then отмечают этапы одного процесса."], ["The town tried posters, then radio announcements. Neither changed recycling habits. Free collection bins finally made a difference.", "Choose the best heading.", "Designing an effective poster", "The history of local radio", "A practical solution after failed campaigns", 2, "Абзац сравнивает неудачные кампании и решение, которое сработало."], ["The survey found that fewer than half of residents travelled by car.", "Which statement is supported?", "Most drove.", "Exactly half drove.", "A minority used a car.", 2, "Fewer than half означает меньше половины, то есть меньшинство."], ["The company doubled its output between 2018 and 2020.", "If output was 60 units in 2018, what was it in 2020?", "120", "90", "180", 0, "Doubled означает умножение на два, а не прибавление двух исходных объёмов."], ["All visitors must book in advance, except children under six.", "Who can enter without a booking?", "A six-year-old", "A five-year-old", "All children", 1, "Under six означает строго младше шести лет."], ["Attendance was stable until June, when it began to decline gradually.", "Which paraphrase fits?", "Numbers fell slowly from June.", "Numbers rose throughout June.", "Numbers dropped suddenly in May.", 0, "Gradually значит постепенно. До июня показатель был стабильным."], ["Library visits in thousands, 2015 to 2025. East 20 → 40, West 30 → 35.", "Which overview is accurate?", "Both fell.", "Both grew, with East overtaking West.", "West remained ahead.", 1, "East вырос с 20 до 40 тысяч и обошёл West."], ["A map shows fields replaced by homes and shops. The river stayed in place.", "Choose a factual overview.", "The area became more urban, while the river remained unchanged.", "People became happier.", "The river was moved to make space.", 0, "Первый вариант показывает основное изменение и то, что сохранилось. О чувствах жителей сведений нет."], ["In a process diagram, water evaporates, forms clouds, falls as rain and returns to the sea.", "Which feature belongs in the overview?", "The process is expensive.", "The sea disappears.", "Water moves through a repeating cycle.", 2, "Возврат к исходной точке делает процесс циклическим."], ["The share of electric cars rose from 10% to 25%.", "Choose the precise comparison.", "It rose by 25 percentage points.", "It rose by 15 percentage points.", "It doubled.", 1, "25 минус 10 даёт 15 процентных пунктов. Удвоение дало бы 20%."], ["More people work from home. Why is this happening, and what problems can it cause?", "Какие две части нужны?", "Причины и проблемы", "Преимущества и прогноз", "Только личное мнение", 0, "Why требует причин, а problems — последствий, которые создают трудности."], ["Schools should ban mobile phones. To what extent do you agree or disagree?", "Какой тезис выражает степень согласия?", "Many people own phones.", "This essay discusses education.", "I support a ban during lessons but favour access during breaks.", 2, "Третий вариант уточняет границы согласия и задаёт структуру эссе."], ["Do the advantages of tourism outweigh the disadvantages?", "Что необходимо для полного ответа?", "Перечислить только плюсы", "Сравнить обе стороны и решить, какая весомее", "Описать одну поездку", 1, "Outweigh требует взвесить обе стороны и сделать вывод."], ["Traffic congestion is increasing. What problems does this cause and how can they be solved?", "Какая пара связана логически?", "Longer commutes — dedicated bus lanes", "Expensive books — more libraries", "Cheap fuel — fewer parks", 0, "Выделенные полосы могут сократить время поездок на автобусе. Объясни механизм в абзаце."], ["The number of international students ___ increased.", "Choose the correct verb.", "have", "has", "are", 1, "Главное слово number стоит в единственном числе."], ["Students spend hours commuting. This reduces the time available for study.", "Which revision makes the cause explicit?", "They reduce this.", "Things change.", "Long commutes leave students less time to study.", 2, "Long commutes прямо называет причину и убирает расплывчатое this."], ["Libraries provide free internet. ___, people without a home connection can apply for jobs online.", "Choose the logical connector.", "As a result", "However", "In contrast", 0, "Вторая фраза описывает следствие, а не противопоставление."], ["There are many informations on the website.", "Choose the correct revision.", "There are much information on the website.", "There is a lot of information on the website.", "There is many informations on the website.", 1, "Information неисчисляемое, поэтому используем is и a lot of information."], ["Do you prefer studying alone or with friends?", "Какой ответ раскрывает предпочтение?", "I study at school.", "Yes, friends.", "Usually alone, because I can work at my own pace.", 2, "Ответ выбирает вариант и объясняет почему. Теперь скажи свой вариант вслух."], ["What did you do last weekend?", "Какой ответ подходит по времени?", "I visited my cousins and we cooked together.", "I am going to visit my cousins.", "I usually visit my cousins.", 0, "Last weekend требует рассказа о прошлом. Добавь ещё одну деталь."], ["How long have you lived in your town?", "Как ответить о длительности?", "At six o’clock.", "For nearly six years, since my family moved here.", "Twice a week.", 1, "For указывает длительность, since — начальную точку. Частота здесь не нужна."], ["Would you like to learn a new hobby?", "Выбери естественный ответ с причиной.", "I have a hobby.", "Hobbies are important for humanity.", "Yes, I’d love to try pottery because I enjoy making things by hand.", 2, "I’d love to выражает желание, а because добавляет личную причину."], ["Describe a gift you received. Say who gave it, when and why it was special.", "Какие опоры охватывают карточку?", "Watch · aunt · graduation · first family keepsake", "Shopping · gifts · presents", "Nice · pretty · pleasant", 0, "Есть предмет, человек, событие и личное значение. Построй историю по этим опорам."], ["Describe a journey that did not go as planned.", "Какой эпизод раскрывает неожиданность?", "The train was blue.", "Halfway there, our train stopped and we had to finish the trip by bus.", "Travelling is popular.", 1, "Второй ответ содержит неожиданное событие и его последствие."], ["Describe a person who inspired you. You have explained who they are and what they do.", "Что добавить для раскрытия влияния?", "A list of other names", "The colour of their shoes", "How their advice changed your next decision", 2, "Покажи изменение через действие, например участие в первом конкурсе."], ["Describe a book that changed your opinion.", "Как завершить рассказ?", "I used to think mistakes meant failure. Now I see them as feedback.", "It has 210 pages.", "There are many books.", 0, "Контраст между used to и now показывает, что изменилось."], ["Why do some people avoid public transport?", "Как развить аргумент?", "I took a bus yesterday.", "Infrequent services can make workers late, so some choose to drive.", "Transport is transport.", 1, "Названы причина, последствие и решение. Добавь пример для своего города."], ["How might cities change in the future?", "Как выразить обоснованный прогноз?", "Cities changed last year.", "All cities will certainly disappear.", "If remote work grows, cities may need fewer office buildings.", 2, "If задаёт условие, may показывает, что прогноз не гарантирован."], ["How does online learning differ from classroom learning?", "Какая фраза сравнивает два формата?", "Online courses offer flexibility, whereas classrooms allow immediate face-to-face feedback.", "My classroom is large.", "I have a laptop.", 0, "Whereas сопоставляет два преимущества. Добавь пример из опыта."], ["Should museums always be free?", "Какое высказывание учитывает исключение?", "Museums exist in many cities.", "Free entry improves access, although small museums may need ticket income to survive.", "Yes, because yes.", 1, "Although вводит ограничение. Попробуй предложить компромисс за 30 секунд."]]
+const labels=modules.flatMap(m=>m[4].map(q=>q[0]))
+const questions=modules.flatMap(m=>m[4]).map(([title,how,tip,example,q,a,k,why,transcript],l)=>[
+ {example,q,a,k,why,transcript,audio:l<3?'audio/'+l+'.wav':''},
+ ...extra.slice(l*4,l*4+4).map(([text,q,x,y,z,k,why],i)=>({example:l<3?'Listen and choose one answer.':text,q,a:[x,y,z],k,why,transcript:l<3?text.slice(1):'',audio:l<3?'audio/lesson'+(l*4+i)+'.wav':''}))])
+const date=r=>r?new Date(r.stamp).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'—'
+async function request(data){
+ const r=await fetch(backend.url+'/rest/v1/rpc/summit_lessons',{method:'POST',headers:{'Content-Type':'application/json',apikey:backend.publishable},body:JSON.stringify({b:{...data,key:sessionStorage.getItem(localKey)}})})
+ const v=await r.json()
+ if(!r.ok||v.error)throw Error(v.error||'Не удалось загрузить результаты уроков')
+ return v
+}
+function overview(rows,l){
+ const all=rows.filter(x=>x.lesson===l).sort((a,b)=>b.attempt-a.attempt),last=all[0],done=all.filter(x=>x.picks.length===5),best=done.length?Math.max(...done.map(x=>x.score)):null
+ return {last,done,best,partial:last&&last.picks.length<5}
+}
+function count(rows){return new Set(rows.filter(x=>x.picks.length===5).map(x=>x.lesson)).size}
+function cols(rows,l){
+ const {last,done,best,partial}=overview(rows,l)
+ return [modules[Math.floor(l/3)][0],labels[l],partial?(done.length?'Повтор ':'В процессе ')+last.picks.length+'/5':last?'Пройден':'Не начат',done[0]?.score??'—',best??'—',done.length,date(last)]
+}
+const colnames=['Раздел','Урок','Статус','Последний /5','Лучший /5','Сдано раз','Активность']
+function table(headers,rows){return '<div class=scroll><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function renderLog(v,box,teacher){
+ const rows=v.lessonRows
+ if(teacher){
+ const list=v.pupils.map(p=>({alias:p.alias,rows:rows.filter(r=>r.pupil===p.id)}))
+ box.innerHTML='<div class=row><h2>Журнал уроков</h2><button id=lessonExcel>Скачать Excel по урокам</button></div><small>Урок пройден после пяти ответов. Баллы относятся к завершённым попыткам. Нажмите «Обновить» для загрузки свежих результатов. Данные до запуска журнала недоступны.</small>'+list.map(p=>{
+ const attempts=p.rows.slice().sort((a,b)=>b.stamp.localeCompare(a.stamp)).map(r=>[labels[r.lesson],r.attempt,[...r.picks].map((x,i)=>'ABC'[x]+(+x===questions[r.lesson][i].k?' ✓':' ✗')).join(' · '),r.score+'/'+r.picks.length,date(r)])
+ return '<details><summary>'+esc(p.alias)+' · '+count(p.rows)+'/12 пройдено · '+p.rows.filter(r=>r.picks.length<5).length+' в процессе</summary>'+table(colnames,labels.map((_,l)=>cols(p.rows,l)))+(attempts.length?'<details><summary>Все попытки и ошибки</summary>'+table(['Урок','Попытка','Ответы по порядку','Верно','Дата'],attempts)+'</details>':'')+'</details>'
+ }).join('')+(list.length?'':'<p>Пока в классе нет учеников.</p>')
+ box.querySelector('#lessonExcel').onclick=()=>{
+ const a=document.createElement('a');a.download='Summit-lessons.xlsx';a.href=URL.createObjectURL(workbook([['Ученик',...colnames],...list.flatMap(p=>labels.map((_,l)=>[p.alias,...cols(p.rows,l)]))]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+ }else{
+ box.innerHTML='<div class=row><h2>Мои уроки · '+count(rows)+'/12</h2><progress value='+count(rows)+' max=12></progress></div><p>Ответь на пять вопросов в каждом уроке. Каждый ответ сохраняется в журнале класса.</p>'+modules.map(([name],i)=>'<details><summary>'+name+' · '+count(rows.filter(x=>Math.floor(x.lesson/3)===i))+'/3</summary>'+labels.slice(i*3,i*3+3).map((label,j)=>{let c=cols(rows,i*3+j);return '<p class=row><button onclick="guideOpen('+i+','+j+')">'+label+'</button><small>'+c[2]+(c[4]==='—'?'':' · лучший '+c[4]+'/5')+'</small></p>'}).join('')+'</details>').join('')
+ }}
+window.loadLessons=async(v,teacher)=>{
+ let box=document.getElementById('lessonLog');if(!box)return
+ box.textContent='Загрузка уроков…'
+ try{let data=await request({op:'list',id:v.id});v.lessonRows=data.rows;renderLog(v,box,teacher)}
+ catch(e){box.innerHTML='<p>Не удалось загрузить журнал. Проверь подключение.</p><button>Повторить</button>';box.querySelector('button').onclick=()=>loadLessons(v,teacher)}
+}
+let guestRows=JSON.parse(localStorage.getItem('summit-lesson-guest')||'[]'),busy=false
+function quiz(fresh=false,review=false){
+ const l=section*3+unit,person=profileOpen()?student:null,rows=person?person.lessonRows:guestRows,node=el.querySelector('#quiz')
+ if(!rows){node.innerHTML='<p>Подожди загрузки журнала. Если он недоступен, закрой урок и обнови профиль.</p><button>Повторить</button>';node.querySelector('button').onclick=()=>quiz();return}
+ const {last,done,best}=overview(rows,l),prev=fresh?null:last,finished=prev?.picks.length===5
+ const pos=prev?.picks.length||0,n=fresh?(last?.attempt||0)+1:last?.attempt||1
+ const header='<div class=row><h3>Практика · '+pos+'/5</h3><progress value='+pos+' max=5></progress></div><small>'+(person?'Журнал класса · '+esc(person.alias):'Гостевой режим · учитель не увидит эти ответы. Для зачёта открой свою группу и выбери «Мои уроки».')+'</small>'
+ function explain(i){let v=questions[l][i],p=+prev.picks[i];return '<p class='+(p===v.k?'good':'bad')+'><b>'+(i+1)+'. '+(p===v.k?'Верно':'Правильный ответ — '+'ABC'[v.k])+'</b> · '+v.a[v.k]+'</p><p>'+v.why+'</p>'+(v.transcript?'<details><summary>Текст записи</summary>'+v.transcript+'</details>':'')}
+ if(finished){
+ node.innerHTML=header+'<h3>Урок пройден · '+prev.score+'/5</h3><p>Лучший результат · '+best+'/5　Попыток · '+done.length+'</p>'+(review?explain(4):'')+questions[l].map((v,i)=>'<details><summary>'+(+prev.picks[i]===v.k?'✓':'✗')+' '+(i+1)+'. '+v.q+'</summary><p>'+v.example+'</p>Твой ответ · '+v.a[+prev.picks[i]]+explain(i)+'</details>').join('')+'<button id=retryLesson>Пройти ещё раз</button>'
+ node.querySelector('#retryLesson').onclick=()=>quiz(true);return}
+ if(review){
+ node.innerHTML=header+explain(pos-1)+'<button class=dark>Следующий вопрос</button>'
+ node.querySelector('button').onclick=()=>quiz();return}
+ const v=questions[l][pos]
+ node.innerHTML=header+'<h3>Вопрос '+(pos+1)+' из 5</h3><p class=paper>'+v.example+'</p>'+(v.audio?'<audio controls preload="none" aria-label="Фрагмент для прослушивания" src="'+v.audio+'"></audio>':'')+'<p><b>'+v.q+'</b></p>'+v.a.map((a,k)=>'<button class=choice data-pick='+k+'>'+'ABC'[k]+'. '+a+'</button>').join('')+'<p role=status></p>'
+ const buttons=node.querySelectorAll('[data-pick]')
+ buttons.forEach(btn=>btn.onclick=async()=>{
+ if(busy)return
+ busy=true;buttons.forEach(b=>b.disabled=true);node.querySelector('[role=status]').textContent='Сохранение…'
+ try{
+ const pick=+btn.dataset.pick
+ let r=person?await request({op:'pick',id:person.id,lesson:l,attempt:n,pos,pick}):{lesson:l,attempt:n,picks:(prev?.picks||'')+pick,score:(prev?.score||0)+Number(pick===v.k),stamp:new Date().toISOString()}
+ const idx=rows.findIndex(x=>x.lesson===l&&x.attempt===n)
+ if(idx>=0)rows[idx]=r;else rows.push(r)
+ if(!person)localStorage.setItem('summit-lesson-guest',JSON.stringify(rows))
+ if(person&&person===current&&document.getElementById('lessonLog'))renderLog(person,document.getElementById('lessonLog'),false)
+ if(node.isConnected&&el.open&&section*3+unit===l){quiz(false,true);node.scrollIntoView({block:'start'})}
+ }catch(e){node.querySelector('[role=status]').textContent='Ответ не сохранён. '+e.message;buttons.forEach(b=>b.disabled=false)}
+ finally{busy=false}
+ })
+}
+
 let section=0,unit=0
 function draw(i,j){
  section=i;unit=j
@@ -39,32 +114,25 @@ function draw(i,j){
  <div class=chapters>${lessons.map(([label],k)=>`<button aria-pressed="${j===k}" data-chapter="${k}">${k+1}. ${label}</button>`).join('')}</div>
  <article><small>УРОК ${j+1} ИЗ 3 · ${name}</small><h2>${title}</h2><p>${how}</p>
  <div class=hint><b>На что обратить внимание</b><br>${tip}</div>
- <h3>Попробуй сам</h3><p class=paper>${example}</p>
- ${transcript?`<audio controls preload="none" aria-label="Фрагмент для прослушивания" src="./audio/${j}.wav"></audio><details><summary>Текст записи</summary>${transcript}</details>`:''}
- <p><b>${question}</b></p>${answers.map((answer,k)=>`<button class=choice data-answer="${k}">${'ABC'[k]}. ${answer}</button>`).join('')}
- <div role=status id=explain></div></article>
+ <div id=quiz style="scroll-margin-top:80px" aria-live=polite></div></article>
  <p><b>Как тренироваться</b><br>${plan}</p>
  <div class=row><button class=dark data-next>${j<2?'Следующий урок':i===3?'Вернуться к Listening':'Далее · '+modules[i+1][0]}</button>${!frame?`<button class=orange data-train>Тренировка · ${name}</button>`:''}</div>
  <p><small>${frame?'Закрой уроки, чтобы продолжить текущее задание.':profileOpen()?'Практика откроется в твоём профиле.':'Без открытого профиля ученика практика сохраняется только на устройстве.'} Примеры созданы для тренировки.</small></p>
  <a target="_blank" rel="noopener noreferrer" href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-${name.toLowerCase()}">Формат ${name} на IELTS.org</a> · <a target="_blank" rel="noopener noreferrer" href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail">Критерии оценки</a></div>`
  el.scrollTop=0
- el.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
- const chosen=Number(btn.dataset.answer)
- el.querySelectorAll('[data-answer]').forEach((b,k)=>b.className='choice '+(k===key?'right':k===chosen?'wrong':''))
- el.querySelector('#explain').innerHTML='<p><b>'+(chosen===key?'Верно!':'Правильный ответ — '+'ABC'[key]+'.')+'</b> '+why+'</p>'
- })
+ quiz()
 }
 el.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const a=b.dataset
- if('close'in a)el.close()
+ if(busy)return; if('close'in a)el.close()
  if('unit'in a)draw(+a.unit,0)
  if('chapter'in a)draw(section,+a.chapter)
  if('next'in a)draw(unit===2?(section+1)%4:section,(unit+1)%3)
  if('train'in a){el.close();if(!profileOpen())student={guest:true,state:JSON.parse(localStorage.getItem('summit-guest')||'{}')};practice(section)}
 })
 el.onclose=()=>el.querySelector('audio')?.pause()
-window.guideOpen=(i=0)=>{draw(i,0);el.showModal()}
+window.guideOpen=(i=0,j=0)=>{draw(i,j);el.showModal()}
 let selected=modules.findIndex(x=>x[0].toLowerCase()===new URLSearchParams(location.search).get('lesson'))
 if(selected>=0)guideOpen(selected)
 })()
