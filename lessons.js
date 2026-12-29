@@ -20,9 +20,9 @@ const modules=[
 // Vary the position of the correct choice between sections.
 modules.forEach((mod,i)=>mod[4].forEach((lesson,j)=>{
  const target=[[2,0,1],[0,2,1],[1,2,0],[2,1,0]][i][j]
- const choices=lesson[4],previous=lesson[5]
+ const choices=lesson[5],previous=lesson[6]
  ;[choices[target],choices[previous]]=[choices[previous],choices[target]]
- lesson[5]=target
+ lesson[6]=target
 }))
 const el=document.createElement('dialog')
 el.id='guide'
