@@ -52,18 +52,119 @@ function cols(rows,l){
 }
 const colnames=['Раздел','Урок','Статус','Последний /5','Лучший /5','Сдано раз','Активность']
 function table(headers,rows){return '<div class=scroll><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const coaching=[["Время отправления", "Выпиши три времени и подпиши каждое словом old, arrival или departure. Потом закрой текст и прослушай запись ещё раз."], ["Числа на -teen и -ty", "Произнеси thirteen и thirty, затем запиши на слух три пары чисел с разными ударениями. Сверь окончания."], ["Цена со скидкой", "Составь две колонки, regular и student. Впиши цену и условие получения скидки."], ["Перенос даты", "На маленькой шкале недели отметь первоначальную дату, срок оплаты и новую дату встречи."], ["Исправление времени", "При повторном прослушивании зачеркни старое время сразу после actually. Отдельно подпиши открытие дверей."], ["Лишние слова", "Перепиши предложение с ответом полностью и зачеркни повторяющиеся слова. В пропуске оставь только одно."], ["Артикль перед пропуском", "Закрой варианты. Прочитай начало предложения вместе с the и найди существительное во множественном числе."], ["Конечная точка маршрута", "Нарисуй путь из трёх остановок. Подпиши их by, through и at. Обведи конечную точку."], ["Согласование с числом", "Составь три сочетания с two и проверь, в каких словах нужно окончание -s."], ["Лимит в два слова", "Выпиши полное название предмета, убери слова из условия и пересчитай оставшиеся."], ["Чужое и личное мнение", "Раздели запись на два высказывания. Отметь, кто говорит о цене, а кто о дороге домой."], ["Отрицание возражения", "Повтори I didn’t mind… и What bothered me was… со своими примерами. Сравни смысл."], ["Главное преимущество", "Назови две положительные детали и найди выражение, которое выделяет самую важную."], ["Предпочтение вопреки плюсам", "Выпиши преимущество каждой версии приложения. Подчеркни фразу, которая показывает выбор автора."], ["Совет и собственный выбор", "Закончи две строки, They suggest… и I’d rather… . Проверь, совпадают ли действия."], ["Отсутствующие сведения", "Напиши два варианта расписания на понедельник, которые не противоречат тексту. Если возможны оба, данных недостаточно."], ["Прямое противоречие", "Обведи every и подчеркни день недели. Проверь, есть ли в тексте исключение для утра."], ["Подтверждение синонимом", "Соедини funded и provided financial support. Затем перефразируй исходное предложение ещё одним способом."], ["Количество и состав группы", "Раздели сведения на «сколько» и «кто». Отметь, какую колонку нельзя заполнить по тексту."], ["Ограничение only", "Замени only на nobody except и перечитай утверждение о сотрудниках с неполной занятостью."], ["Главная причина изменения", "Найди событие, после которого показатель действительно изменился. Дай абзацу заголовок из четырёх слов."], ["Ожидание и результат", "Напиши две короткие фразы по обе стороны instead. Заголовок должен отражать различие между ними."], ["Причина и следствие", "Нарисуй цепочку от переноса пыльцы до урожая. Подбери заголовок, охватывающий оба конца цепочки."], ["Этапы процесса", "Выпиши все глаголы по порядку. Объедини их одним названием процесса."], ["Неудачные и успешные меры", "Пометь каждую попытку знаком плюс или минус. Сформулируй, что сработало в конце."], ["Снижение на величину", "Для изменения со 100 до 80 запиши две фразы с fell by и fell to. Проверь единицы."], ["Доля меньше половины", "Нарисуй шкалу от 0 до 100 и отметь области для fewer than half, half и most."], ["Кратность изменения", "Для исходного числа 40 рассчитай doubled и tripled. Проверь, что это 80 и 120."], ["Границы исключения", "Сравни under six и six or under для ребёнка ровно шести лет. Сформулируй разницу."], ["Направление и скорость", "Нарисуй линию для stable, затем gradual decline. Добавь отдельно пример резкого падения."], ["Общий тренд и исключение", "Сгруппируй города по направлению изменения. Составь одно предложение с while без перечисления всех чисел."], ["Смена лидера", "Определи лидера в начале и в конце. Опиши смену позиций с помощью overtook."], ["Факты на карте", "Выпиши два изменения и один неизменный объект. Удали предположения о причинах и настроении жителей."], ["Циклический процесс", "Соедини последний этап с первым стрелкой. В одном предложении объясни, почему цикл повторяется."], ["Процентные пункты", "Для роста с 20% до 30% вычисли разницу в пунктах и относительный рост. Сверь результат — 10 пунктов и 50%."], ["Две позиции и мнение", "Составь три строки плана — аргумент каждой стороны и свой вывод. Проверь, что вывод отвечает на вопрос."], ["Два вопроса в задании", "Выдели Why и What problems. Напиши по одному тематическому предложению для каждой части."], ["Степень согласия", "Напиши тезис с I agree to some extent и назови условие, при котором твоё мнение меняется."], ["Взвешивание аргументов", "Сравни одно преимущество с одним недостатком по масштабу или длительности. Объясни, что перевешивает."], ["Связь проблемы с решением", "Построй цепочку «проблема — мера — механизм». Объясни, как именно мера изменит ситуацию."], ["Развитие аргумента", "После тезиса добавь пример конкретного человека. Покажи, что для него изменилось и почему."], ["Согласование сказуемого", "Сравни The number of students has risen и A number of students have left. Найди главное слово."], ["Ясная отсылка", "Замени this и they конкретными существительными. Проверь, ясно ли без контекста, о ком речь."], ["Логическая связка", "Соедини две фразы с therefore. Поменяй их местами и используй because."], ["Неисчисляемые существительные", "Напиши две фразы с information и две с pieces of information. Проверь форму глагола."], ["Частота действия", "Ответь вслух на How often… о двух привычках. Начни с частоты и добавь личную деталь."], ["Выбор и причина", "Сравни два способа учиться. Выбери один и объясни свой выбор за 20 секунд."], ["Рассказ о прошлом", "Назови три действия за прошлые выходные. Запиши ответ и проверь формы неправильных глаголов."], ["Длительность действия", "Ответь на How long… дважды, используя for с периодом и since с начальной датой."], ["Желание и объяснение", "Назови новое хобби с I’d like to и объясни, почему оно тебя привлекает."], ["Опорные слова", "Запиши пять опор без полных предложений. Попробуй говорить по ним 90 секунд."], ["Все пункты карточки", "Сделай по одной заметке для who, when и why. Расскажи о подарке и проверь каждый пункт."], ["Неожиданный поворот", "Построй рассказ из трёх частей — план, неожиданность, решение. Запиши его за минуту."], ["Влияние человека", "Приведи один совет и расскажи о поступке, который стал его результатом."], ["Изменение мнения", "Запиши концовку с I used to think… и Now I… . Добавь событие, которое повлияло на мнение."], ["Позиция с оговоркой", "Ответь на вопрос о школьных навыках. После примера назови исключение с although."], ["Механизм и последствие", "Объясни, как редкие автобусы влияют на выбор пассажира. Свяжи две мысли с so."], ["Обоснованный прогноз", "Сделай два прогноза с if и might. Назови условие для каждого."], ["Сопоставление вариантов", "Сравни онлайн-занятия и класс по одному критерию, например скорости обратной связи. Используй whereas."], ["Исключение из правила", "Дай аргумент за бесплатный вход, затем предложи компромисс для небольшого музея."]]
+const stretch=[
+'Прослушай новый фрагмент и запиши три детали. Объясни, как ты отличил окончательный ответ от первоначального.',
+'В новом тексте найди три доказательства ответов и выпиши пары фраз с одинаковым смыслом.',
+'Напиши свой абзац из 70–90 слов без образца. Проверь связность и точность формулировок.',
+'Запиши минутный ответ на новую тему. Прослушай его и повтори с более точным примером.']
+function analyze(rows,l){
+ const {last,done,best,partial}=overview(rows,l),r=done[0],old=done[1],s=r?.score
+ const missed=[],won=[],fixed=[],repeat=[],newMiss=[]
+ if(r)questions[l].forEach((q,j)=>{
+ const ok=Number(r.picks[j])===q.k
+ ;(ok?won:missed).push(j)
+ if(old){
+ const before=Number(old.picks[j])===q.k
+ if(ok&&!before)fixed.push(j)
+ if(!ok)(before?newMiss:repeat).push(j)
+ }})
+ const issues=[...new Set([...repeat,...missed])]
+ const band=!r?'wait':s>=4?'advance':s===3?'review':'repeat'
+ const status={wait:last?'В процессе':'Не начат',advance:'Можно идти дальше',review:'Закрепить тему',repeat:'Повторить объяснение'}[band]
+ const diff=old?s-old.score:null
+ const trend=old?old.score+'/5 → '+s+'/5 ('+(diff>0?'+':'')+diff+')':r?'Первая попытка':'—'
+ const action=issues.length?coaching[l*5+issues[0]][1]:stretch[Math.floor(l/3)]
+ return {l,last,done,best,partial,r,old,s,won,issues,fixed,repeat,newMiss,band,status,trend,action}
+}
+function namesOf(l,js){return js.map(j=>coaching[5*l+j][0]).join(' · ')}
+function titleOf(l){return modules[Math.floor(l/3)][0]+' · '+labels[l]}
+function detailError(l,j,r){
+ const q=questions[l][j],pick=Number(r.picks[j])
+ return '<details class=mistake><summary>№ '+(j+1)+' · '+coaching[l*5+j][0]+'</summary><p class=paper>'+esc(q.transcript||q.example)+'</p><b>'+esc(q.q)+'</b><p class=bad>Ответ · '+esc(q.a[pick])+'</p><p class=good>Ключ · '+esc(q.a[q.k])+'</p><p>'+esc(q.why)+'</p><p><b>Закрепление</b> · '+coaching[l*5+j][1]+'</p></details>'
+}
+const drills=[["Когда слышишь поправку, запиши первое значение карандашом и замени его только после подтверждения.", "The bus used to leave at ten. From today it leaves at ten twenty. When does it leave now?", "10:00", "10:20", "1", "Used to описывает прошлое, а from today вводит новое время."], ["Прочитай пропуск вместе с напечатанными словами. Не повторяй их в ответе.", "The guide provides a city map. Complete “You receive a city ___” with ONE WORD.", "map", "city map", "0", "City уже напечатано. В пропуске остаётся map."], ["Отдели чужую оценку от слов автора. Ищи I think, I prefer или for me.", "People love the pool. For me, the gym is the best part. What does the speaker prefer?", "The pool", "The gym", "1", "For me обозначает личную позицию."], ["Проверь, можно ли по тексту опровергнуть утверждение. Отсутствие факта не доказывает обратного.", "The shop opens at eight on weekdays. Statement — It opens at nine on Sundays.", "False", "Not Given", "1", "Расписание на воскресенье не указано."], ["Заголовок должен охватывать весь абзац. Одна яркая деталь часто отвлекает от основной мысли.", "After a new path opened, the walk to school took ten minutes instead of thirty. Choose a heading.", "A shorter journey to school", "School starting times", "0", "Сравнивается длительность пути, а не начало уроков."], ["После by ищи величину изменения, после to — конечный показатель.", "A price rose from £40 to £50. It rose by…", "£50", "£10", "1", "Из конечной цены вычитаем начальную."], ["Сформулируй общий вывод без выдуманных причин. Сопоставь начало и конец каждого ряда.", "A rose from 5 to 9. B rose from 6 to 8. Which overview is accurate?", "Both grew and A overtook B.", "B stayed ahead throughout.", "0", "Вначале 5 меньше 6, а в конце 9 больше 8."], ["Выдели все глаголы инструкции и проверь, что для каждого запланирован ответ.", "Discuss both views and give your opinion. What must the essay include?", "Only your preferred view", "Both positions and your judgement", "1", "Одного мнения недостаточно, нужны обе позиции."], ["Проверь смысловую связь. Если вторая фраза показывает результат, выбери связку следствия.", "The bridge closed. ___, drivers took a longer route.", "As a result", "In contrast", "0", "Объезд стал следствием закрытия."], ["Сначала ответь на вопросительное слово, затем добавь конкретную деталь.", "How often do you go swimming?", "On Tuesdays and Fridays, after class.", "For two years.", "0", "Нужна частота, а не длительность."], ["В заметках оставь место конкретному событию и его значению.", "Describe a challenge you overcame. Which ending is more useful?", "The room had white walls.", "After practising for weeks, I could finally speak in front of the class.", "1", "Во втором примере видно, что изменилось."], ["Свяжи позицию с причиной, а затем проверь её на примере.", "Why might people work remotely?", "It cuts commuting time, so parents can spend longer with their children.", "My desk is brown.", "0", "Первая фраза объясняет выбор и показывает следствие."]]
+function reinforce(l){
+ const [tip,q,x,y]=drills[l]
+ return '<div class=nextstep><b>Разберём ещё раз</b><p>'+tip+'</p><p>'+q+'</p><small>Дополнительный пример · без изменения балла</small>'+[x,y].map((answer,k)=>'<button class=choice data-drill="'+l+'" data-variant="'+k+'">'+answer+'</button>').join('')+'<p role=status></p></div>'
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-drill]')
+ if(!b)return
+ const d=drills[+b.dataset.drill],correct=d[4]===b.dataset.variant
+ b.parentNode.querySelectorAll('button').forEach(x=>x.className='choice')
+ b.classList.add(correct?'right':'wrong')
+ b.parentNode.querySelector('[role=status]').textContent=(correct?'Верно. ':'Попробуй ещё раз. ')+d[5]
+})
+
+function feedback(rows,l,teacher=false){
+ const a=analyze(rows,l)
+ if(!a.r)return ''
+ const {r,s,won,issues,repeat,fixed,newMiss,band}=a
+ const notes=[[fixed,'Исправлено'],[repeat,'Повторные ошибки'],[newMiss,'Новые ошибки']].filter(([items])=>items.length).map(([items,label])=>'<p><b>'+label+'</b> · '+namesOf(l,items)+'</p>').join('')
+ return '<section class="coach '+band+'"><div class=row><b>'+a.status+'</b><strong>'+s+'/5 · '+20*s+'%</strong></div><p>'+a.trend+' · Лучший балл '+a.best+'/5</p>'+
+ (won.length?'<p><b>Получилось</b> · '+namesOf(l,won)+'</p>':'<p>Начни с одного вопроса. Сравни свой ответ с разбором и объясни разницу своими словами.</p>')+
+ (issues.length?'<p><b>Что повторить</b> · '+namesOf(l,issues)+'</p>':'<p>Все пять ответов верны. Попробуй применить приём на новом материале.</p>')+notes+
+ '<div class=nextstep><b>'+(teacher?'Что предложить ученику':'Следующий шаг')+'</b><p>'+(band==='repeat'?modules[Math.floor(l/3)][4][l%3][2]+' ':'')+a.action+'</p></div>'+
+ (l>=6?'<small>Оценка за выбор ответов. Для оценки '+(l<9?'самостоятельного текста':'устной речи')+' нужна отдельная проверка.</small>':'')+
+ (teacher?'':reinforce(l))+(issues.length?'<p><b>Ошибки и упражнения</b></p>'+issues.map(j=>detailError(l,j,r)).join(''):'')+'</section>'
+}
+function priorities(rows){
+ return labels.map((_,l)=>analyze(rows,l)).filter(a=>a.last).sort((a,b)=>((a.s??3)-(b.s??3))||b.repeat.length-a.repeat.length||Number(!!b.partial)-Number(!!a.partial)||b.last.stamp.localeCompare(a.last.stamp))
+}
+function plan(rows){
+ const order=priorities(rows)
+ if(!order.length)return []
+ const a=order[0],b=order.find(x=>x!==a&&(x.partial||x.s<4)),next=labels.findIndex((_,i)=>!rows.some(r=>r.lesson===i))
+ const other=b?.l??(next<0?(a.l+1)%12:next)
+ const step=(l,task)=>({l,task})
+ return [step(a.l,a.partial?'Заверши начатую попытку с вопроса № '+(a.last.picks.length+1)+'.':a.s<3?'Перечитай объяснение и разбери ошибки по одной.':a.s===3?'Сравни свои ответы с ключом. Объясни каждую ошибку.':'Закрепи результат на новом материале.'),
+ step(a.l,a.action),step(other,b?.partial?'Заверши начатые вопросы.':b?b.action:'Пройди пять вопросов и запиши один новый приём.'),
+ step(a.l,a.issues.length>1?coaching[5*a.l+a.issues[1]][1]:stretch[Math.floor(a.l/3)]),
+ step(other,stretch[Math.floor(other/3)]),
+ step(a.l,a.s>=4?'Попробуй новый пример без подсказок и обоснуй свой ответ.':'Повтори пять вопросов без подсказок. Цель — минимум 4/5.'),
+ step(other,'Сравни две последние попытки, если они есть. Запиши в журнал один приём, который стоит использовать дальше.')]
+}
+function weekly(rows,teacher){
+ const steps=plan(rows)
+ if(!steps.length)return ''
+ return '<details class=week><summary>План на 7 дней · 10–15 минут в день</summary><p><small>План обновляется после новых ответов. Начни с первого дня в удобную дату.</small></p>'+steps.map(({l,task},i)=>'<div class=day><b>День '+(i+1)+'</b><div>'+(teacher?titleOf(l):'<button onclick="guideOpen('+Math.floor(l/3)+','+l%3+')">'+titleOf(l)+'</button>')+'<br>'+task+'</div></div>').join('')+'</details>'
+}
+function shortReport(rows){
+ const a=priorities(rows)[0]
+ if(!a)return 'Нет ответов'
+ return titleOf(a.l)+' · '+(a.partial?'Закончить попытку':a.status)
+}
+function teacherDetail(rows){
+ return priorities(rows).map(a=>{
+ const last=a.last
+ const unfinished=a.partial?'<p>Текущая попытка · '+last.picks.length+'/5 ответов. Итог ещё не выставлен.</p>'+[...last.picks].map((x,j)=>+x===questions[a.l][j].k?'':detailError(a.l,j,last)).join(''):''
+ return '<details><summary>'+titleOf(a.l)+' · '+(a.r?a.s+'/5 · '+a.status:'В процессе')+'</summary>'+unfinished+(a.r?'<small>Последняя завершённая попытка · '+date(a.r)+'</small>'+feedback(rows,a.l,true):'')+'</details>'
+ }).join('')
+}
+function classFocus(list){
+ const freq=new Map()
+ for(const p of list)for(const a of priorities(p.rows))for(const i of a.issues){const id=a.l*5+i;freq.set(id,(freq.get(id)||0)+1)}
+ if(!freq.size)return ''
+ return '<details><summary>Какие ошибки разобрать с классом</summary><small>Число учеников с ошибкой в последней завершённой попытке каждого урока.</small>'+[...freq].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,n])=>'<p><b>'+titleOf(Math.floor(id/5))+' · № '+(id%5+1)+'</b><br>'+coaching[id][0]+' · '+n+' чел.<br>'+coaching[id][1]+'</p>').join('')+'</details>'
+}
+function exportDetails(rows,l){
+ const a=analyze(rows,l)
+ return [a.status,a.trend,namesOf(l,a.issues),namesOf(l,a.repeat),namesOf(l,a.fixed),a.r?a.action:a.last?'Завершить урок':'']
+}
+
 function renderLog(v,box,teacher){
  const rows=v.lessonRows
  if(teacher){
  const list=v.pupils.map(p=>({alias:p.alias,rows:rows.filter(r=>r.pupil===p.id)}))
- box.innerHTML='<div class=row><h2>Журнал уроков</h2><button id=lessonExcel>Скачать Excel по урокам</button></div><small>Урок пройден после пяти ответов. Баллы относятся к завершённым попыткам. Нажмите «Обновить» для загрузки свежих результатов. Данные до запуска журнала недоступны.</small>'+list.map(p=>{
+ box.innerHTML='<div class=row><h2>Журнал уроков</h2><button id=lessonExcel>Скачать Excel по урокам</button></div><small>Урок пройден после пяти ответов. 4–5 верных — переход дальше, 3 — закрепление, 0–2 — повторение. Баллы относятся к завершённым попыткам. Нажмите «Обновить» для загрузки свежих результатов. Данные до запуска журнала недоступны.</small>'+classFocus(list)+list.map(p=>{
  const attempts=p.rows.slice().sort((a,b)=>b.stamp.localeCompare(a.stamp)).map(r=>[labels[r.lesson],r.attempt,[...r.picks].map((x,i)=>'ABC'[x]+(+x===questions[r.lesson][i].k?' ✓':' ✗')).join(' · '),r.score+'/'+r.picks.length,date(r)])
- return '<details><summary>'+esc(p.alias)+' · '+count(p.rows)+'/12 пройдено · '+p.rows.filter(r=>r.picks.length<5).length+' в процессе</summary>'+table(colnames,labels.map((_,l)=>cols(p.rows,l)))+(attempts.length?'<details><summary>Все попытки и ошибки</summary>'+table(['Урок','Попытка','Ответы по порядку','Верно','Дата'],attempts)+'</details>':'')+'</details>'
+ return '<details><summary>'+esc(p.alias)+' · '+count(p.rows)+'/12 пройдено · '+p.rows.filter(r=>r.picks.length<5).length+' в процессе<br><small>'+shortReport(p.rows)+'</small></summary>'+weekly(p.rows,true)+teacherDetail(p.rows)+table(colnames,labels.map((_,l)=>cols(p.rows,l)))+(attempts.length?'<details><summary>Все попытки и ошибки</summary>'+table(['Урок','Попытка','Ответы по порядку','Верно','Дата'],attempts)+'</details>':'')+'</details>'
  }).join('')+(list.length?'':'<p>Пока в классе нет учеников.</p>')
  box.querySelector('#lessonExcel').onclick=()=>{
- const a=document.createElement('a');a.download='Summit-lessons.xlsx';a.href=URL.createObjectURL(workbook([['Ученик',...colnames],...list.flatMap(p=>labels.map((_,l)=>[p.alias,...cols(p.rows,l)]))]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+ const a=document.createElement('a');a.download='Summit-lessons.xlsx';a.href=URL.createObjectURL(workbook([['Ученик',...colnames,'Рекомендация','Динамика','Ошибки','Повторные ошибки','Исправлено','Упражнение'],...list.flatMap(p=>labels.map((_,l)=>[p.alias,...cols(p.rows,l),...exportDetails(p.rows,l)]))]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
  }else{
- box.innerHTML='<div class=row><h2>Мои уроки · '+count(rows)+'/12</h2><progress value='+count(rows)+' max=12></progress></div><p>Ответь на пять вопросов в каждом уроке. Каждый ответ сохраняется в журнале класса.</p>'+modules.map(([name],i)=>'<details><summary>'+name+' · '+count(rows.filter(x=>Math.floor(x.lesson/3)===i))+'/3</summary>'+labels.slice(i*3,i*3+3).map((label,j)=>{let c=cols(rows,i*3+j);return '<p class=row><button onclick="guideOpen('+i+','+j+')">'+label+'</button><small>'+c[2]+(c[4]==='—'?'':' · лучший '+c[4]+'/5')+'</small></p>'}).join('')+'</details>').join('')
+ box.innerHTML='<div class=row><h2>Мои уроки · '+count(rows)+'/12</h2><progress value='+count(rows)+' max=12></progress></div><p>Ответь на пять вопросов в каждом уроке. Каждый ответ сохраняется в журнале класса.</p>'+weekly(rows,false)+modules.map(([name],i)=>'<details><summary>'+name+' · '+count(rows.filter(x=>Math.floor(x.lesson/3)===i))+'/3</summary>'+labels.slice(i*3,i*3+3).map((label,j)=>{let c=cols(rows,i*3+j);return '<p class=row><button onclick="guideOpen('+i+','+j+')">'+label+'</button><small>'+c[2]+(c[4]==='—'?'':' · лучший '+c[4]+'/5')+'</small></p>'+(c[4]==='—'?'':'<details><summary>Мой разбор · '+label+'</summary>'+feedback(rows,i*3+j)+'</details>')}).join('')+'</details>').join('')
  }}
 window.loadLessons=async(v,teacher)=>{
  let box=document.getElementById('lessonLog');if(!box)return
@@ -80,7 +181,7 @@ function quiz(fresh=false,review=false){
  const header='<div class=row><h3>Практика · '+pos+'/5</h3><progress value='+pos+' max=5></progress></div><small>'+(person?'Журнал класса · '+esc(person.alias):'Гостевой режим · учитель не увидит эти ответы. Для зачёта открой свою группу и выбери «Мои уроки».')+'</small>'
  function explain(i){let v=questions[l][i],p=+prev.picks[i];return '<p class='+(p===v.k?'good':'bad')+'><b>'+(i+1)+'. '+(p===v.k?'Верно':'Правильный ответ — '+'ABC'[v.k])+'</b> · '+v.a[v.k]+'</p><p>'+v.why+'</p>'+(v.transcript?'<details><summary>Текст записи</summary>'+v.transcript+'</details>':'')}
  if(finished){
- node.innerHTML=header+'<h3>Урок пройден · '+prev.score+'/5</h3><p>Лучший результат · '+best+'/5　Попыток · '+done.length+'</p>'+(review?explain(4):'')+questions[l].map((v,i)=>'<details><summary>'+(+prev.picks[i]===v.k?'✓':'✗')+' '+(i+1)+'. '+v.q+'</summary><p>'+v.example+'</p>Твой ответ · '+v.a[+prev.picks[i]]+explain(i)+'</details>').join('')+'<button id=retryLesson>Пройти ещё раз</button>'
+ node.innerHTML=header+'<h3>Урок пройден · попытка '+prev.attempt+'</h3>'+feedback(rows,l)+(review&&+prev.picks[4]===questions[l][4].k?explain(4):'')+'<h3>Все ответы</h3>'+questions[l].map((v,i)=>'<details><summary>'+(+prev.picks[i]===v.k?'✓':'✗')+' '+(i+1)+'. '+v.q+'</summary><p>'+v.example+'</p>Твой ответ · '+v.a[+prev.picks[i]]+explain(i)+'</details>').join('')+'<button id=retryLesson>Пройти ещё раз</button>'
  node.querySelector('#retryLesson').onclick=()=>quiz(true);return}
  if(review){
  node.innerHTML=header+explain(pos-1)+'<button class=dark>Следующий вопрос</button>'

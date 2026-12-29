@@ -20,6 +20,11 @@ body:has(#guide[open]){overflow:hidden}
 #guide audio{width:100%}
 #school>div{flex-wrap:nowrap}#school>div button{padding:9px}
 @media(max-width:640px){.guidetabs{grid-template-columns:1fr 1fr}.chapters{grid-template-columns:1fr;gap:4px}.chapters button,.guidetabs button{padding:8px}.guidebody{padding-top:14px}#school>div{gap:4px}#school>div button{font-size:13px}#school small{font-size:11px}header{gap:6px}}
+ .coach{padding:18px;border-radius:16px;background:#eef5f4;border-left:5px solid #277a65;margin:14px 0;line-height:1.55}
+.coach.review{background:#fff6de;border-color:#bf8100}.coach.repeat{background:#fff0eb;border-color:#c9553a}
+.coach strong{font-size:22px}.coach p{margin:10px 0}.nextstep{background:#fff;padding:14px;border-radius:12px;margin:14px 0}
+.mistake{border-top:1px solid #16394126;padding-top:10px;margin:10px 0}.week{padding:14px;background:#eff6f6;border-radius:14px}.day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid #d1dedc}.day button{margin-bottom:6px;text-align:left}#lessonLog details>summary{line-height:1.55}
+@media(max-width:550px){.coach,.week{padding:12px}.day{grid-template-columns:1fr;gap:4px}}
 </style>
 <header><b class=logo><svg width="37" height="23" viewBox="0 0 37 23"><path fill="#207967" d="M0 23 14 0 28 23H19L14 14 9 23Z"/><path fill="#fb944c" d="M20 6 24 0 37 23H30Z"/></svg> Summit <small>IELTS by Beknur</small></b><div class=row><button class=dark onclick="guideOpen()">Уроки IELTS</button><nav></nav></div></header><main>Загружаем кабинет…</main><div id=alert role=alert></div><section id=school hidden></section>
 <script src="./config.js?v=41"></script><script>
@@ -122,4 +127,4 @@ function workbook(rows){
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(workbook([head,...sheet(current)]));a.download='Summit.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 
 home()
-</script><script src="./lessons.js?v=3"></script></html>
+</script><script src="./lessons.js?v=5"></script></html>
